@@ -1,5 +1,5 @@
-// AddProject.jsx
 import React, { useState } from 'react';
+import API_BASE_URL from '../config/api';
 
 const AddProject = () => {
   // State management for project form data
@@ -24,7 +24,7 @@ const AddProject = () => {
     const projectData = { projectName, requiredSkills: skills };
 
     try {
-      const response = await fetch('http://localhost:5000/api/projects/add', {
+      const response = await fetch(`${API_BASE_URL}/api/projects/add`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(projectData),

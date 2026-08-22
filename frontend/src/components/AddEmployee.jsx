@@ -1,5 +1,5 @@
-// AddEmployee.jsx
 import React, { useState } from 'react';
+import API_BASE_URL from '../config/api';
 
 const AddEmployee = () => {
   // State management for employee form data
@@ -23,7 +23,7 @@ const AddEmployee = () => {
     e.preventDefault();
     const employeeData = { name, skills };
     try {
-      const response = await fetch('http://localhost:5000/api/employees/add', {
+      const response = await fetch(`${API_BASE_URL}/api/employees/add`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(employeeData),

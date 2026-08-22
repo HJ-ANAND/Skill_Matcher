@@ -1,6 +1,6 @@
-// AllProjects.jsx
 import React, { useEffect, useState } from 'react';
 import SkillUpdateForm from './SkillUpdateForm';
+import API_BASE_URL from '../config/api';
 
 const AllProjects = () => {
   // State management for projects data and loading status
@@ -15,7 +15,7 @@ const AllProjects = () => {
   useEffect(() => {
     const fetchProjects = async () => {
       try {
-        const response = await fetch('http://localhost:5000/api/projects/all');
+        const response = await fetch(`${API_BASE_URL}/api/projects/all`);
         const data = await response.json();
         setProjects(data);
       } catch (error) {
@@ -43,7 +43,7 @@ const AllProjects = () => {
     }
 
     try {
-      const response = await fetch(`http://localhost:5000/api/projects/${projectId}`, {
+      const response = await fetch(`${API_BASE_URL}/api/projects/${projectId}`, {
         method: 'DELETE',
       });
 
@@ -65,7 +65,7 @@ const AllProjects = () => {
     }
 
     try {
-      const response = await fetch(`http://localhost:5000/api/projects/${projectId}/notes/${noteId}`, {
+      const response = await fetch(`${API_BASE_URL}/api/projects/${projectId}/notes/${noteId}`, {
         method: 'DELETE',
       });
 
@@ -87,7 +87,7 @@ const AllProjects = () => {
     if (!noteDescription.trim() || !selectedProject) return;
 
     try {
-      const response = await fetch(`http://localhost:5000/api/projects/${selectedProject._id}/notes`, {
+      const response = await fetch(`${API_BASE_URL}/api/projects/${selectedProject._id}/notes`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -113,7 +113,7 @@ const AllProjects = () => {
   // Toggle note completion
   const handleToggleNote = async (projectId, noteId) => {
     try {
-      const response = await fetch(`http://localhost:5000/api/projects/${projectId}/notes/${noteId}/toggle`, {
+      const response = await fetch(`${API_BASE_URL}/api/projects/${projectId}/notes/${noteId}/toggle`, {
         method: 'PATCH',
       });
 

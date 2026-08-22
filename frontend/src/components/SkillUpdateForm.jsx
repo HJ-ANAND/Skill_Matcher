@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import API_BASE_URL from '../config/api';
 
 const SkillUpdateForm = ({ type, id, currentSkills, onUpdate }) => {
   const [skills, setSkills] = useState(currentSkills);
@@ -21,7 +22,7 @@ const SkillUpdateForm = ({ type, id, currentSkills, onUpdate }) => {
     e.preventDefault();
     setIsSubmitting(true);
     try {
-      const response = await fetch(`http://localhost:5000/api/${type}/${id}/skills`, {
+      const response = await fetch(`${API_BASE_URL}/api/${type}/${id}/skills`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',

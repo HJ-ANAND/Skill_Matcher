@@ -1,6 +1,6 @@
-// AllEmployees.jsx
 import React, { useEffect, useState } from 'react';
 import SkillUpdateForm from './SkillUpdateForm';
+import API_BASE_URL from '../config/api';
 
 const AllEmployees = () => {
   // State management for employees data and loading status
@@ -13,7 +13,7 @@ const AllEmployees = () => {
   useEffect(() => {
     const fetchEmployees = async () => {
       try {
-        const response = await fetch('http://localhost:5000/api/employees/all');
+        const response = await fetch(`${API_BASE_URL}/api/employees/all`);
         const data = await response.json();
         setEmployees(data);
       } catch (error) {
@@ -33,7 +33,7 @@ const AllEmployees = () => {
     }
 
     try {
-      const response = await fetch(`http://localhost:5000/api/employees/${employeeId}`, {
+      const response = await fetch(`${API_BASE_URL}/api/employees/${employeeId}`, {
         method: 'DELETE',
       });
 

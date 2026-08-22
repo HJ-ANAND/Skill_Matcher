@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
+import API_BASE_URL from '../config/api';
 
 const FindEmployee = () => {
   // State management for projects, selected project, matched employees, loading state, and errors
@@ -17,7 +18,7 @@ const FindEmployee = () => {
     const fetchProjects = async () => {
       try {
         setIsLoading(true);
-        const response = await fetch('http://localhost:5000/api/projects/all');
+        const response = await fetch(`${API_BASE_URL}/api/projects/all`);
         const data = await response.json();
         setProjects(data);
       } catch (error) {
@@ -40,7 +41,7 @@ const FindEmployee = () => {
   
     try {
       setIsLoading(true);
-      const response = await fetch('http://localhost:5000/api/match/project', {
+      const response = await fetch(`${API_BASE_URL}/api/match/project`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ projectId: selectedProject }),
@@ -81,7 +82,7 @@ const FindEmployee = () => {
 
     try {
       setIsCreatingGroup(true);
-      const response = await axios.post('http://localhost:5000/api/groups', {
+      const response = await axios.post(`${API_BASE_URL}/api/groups`, {
         name: groupName,
         members: selectedEmployees
       });
