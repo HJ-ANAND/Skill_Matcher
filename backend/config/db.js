@@ -3,7 +3,11 @@ const mongoose = require('mongoose');
 
 const connectDB = async () => {
   try {
-    await mongoose.connect(process.env.MONGO_URI, {
+    const dbUri = process.env.MONGO_URI || process.env.MONGODB_URI;
+    if (!dbUri) {
+      throw new Error("MongoDB URI is not defined in environment variables (checked MONGO_URI and MONGODB_URI).");
+    }
+    await mongoose.connect(dbUri, {
       useNewUrlParser: true,
       useUnifiedTopology: true,
     });
