@@ -1,150 +1,119 @@
 # Skill Matcher
 
-A full-stack web application for managing employee skills and project assignments. Built with React.js for the frontend and Node.js/Express for the backend.
+A full-stack web application for managing employee skills and project assignments. Built with React.js & Vite for the frontend and Node.js/Express with MongoDB for the backend.
+
+## 🚀 Live Demo & Deployment
+
+* **Frontend App (Vercel)**: [https://skill-matcher-sand.vercel.app](https://skill-matcher-sand.vercel.app)
+* **Backend API (Render)**: [https://skill-matcher-3zrn.onrender.com](https://skill-matcher-3zrn.onrender.com)
+
+### 🔑 Demo Credentials
+To log in and test the application:
+* **User ID**: `admin`
+* **Password**: `admin123`
+
+---
 
 ## Features
 
-- Add and manage employees with their skills
-- Create and manage projects with required skills
-- Match employees to projects based on skill requirements
-- View all employees and projects in a dashboard
-- Modern and responsive UI with Tailwind CSS
-- Interactive data visualization with Chart.js
-- Secure authentication with JWT
+- **Employee Management**: Add, view, edit, and delete employees with their skills and proficiency levels.
+- **Project Management**: Create and manage projects with specific skill requirements and task notes.
+- **Smart Skill Matching**: Automatically match employees to projects based on skill requirements.
+- **Group Creation**: Form specialized project teams and groups with selected matched candidates.
+- **Responsive Dashboard**: Built with modern Tailwind CSS styling and interactive visuals.
+
+---
 
 ## Tech Stack
 
 ### Frontend
-- React.js
-- Vite
-- Tailwind CSS
-- React Router
-- Axios (for API calls)
+- React 19 & Vite
+- Tailwind CSS v4
+- React Router DOM
+- Axios & Fetch API
 
 ### Backend
-- Node.js
-- Express.js
-- MongoDB
-- Mongoose
+- Node.js & Express.js
+- MongoDB Atlas & Mongoose
+- JSON Web Token (JWT) & bcryptjs
+- CORS & dotenv
 
-## Prerequisites
+---
 
-- Node.js (v14 or higher)
-- MongoDB
-- npm or yarn
+## Deployment Configuration
 
-## Installation
+### 1. Database (MongoDB Atlas)
+* Hosted on **MongoDB Atlas**
+* IP Whitelist: Allow access from anywhere (`0.0.0.0/0`)
 
-1. Clone the repository:
-```bash
-git clone https://github.com/akaadityagupta/Skill-Matcher.git
-cd skill-matcher
-```
+### 2. Backend (Render)
+* **Root Directory**: `backend`
+* **Build Command**: `npm install`
+* **Start Command**: `node server.js`
+* **Environment Variables**:
+  * `MONGO_URI` (or `MONGODB_URI`): Your MongoDB Atlas connection string
+  * `PORT`: `5000`
 
-2. Set up the backend:
-```bash
-# Navigate to backend directory
-cd backend
+### 3. Frontend (Vercel)
+* **Framework Preset**: Vite
+* **Root Directory**: `frontend`
+* **Build Command**: `npm run build`
+* **Environment Variables**:
+  * `VITE_API_BASE_URL`: `https://skill-matcher-3zrn.onrender.com`
 
-# Install dependencies
-npm install
+---
 
-# Create .env file
-echo "MONGODB_URI=your_mongodb_connection_string
-PORT=5000"> .env
-```
+## Local Development Setup
 
-3. Set up the frontend:
-```bash
-# Navigate to frontend directory
-cd ../frontend
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/HJ-ANAND/Skill_Matcher.git
+   cd Skill-Matcher
+   ```
 
-# Install dependencies
-npm install
-```
+2. **Backend Setup**:
+   ```bash
+   cd backend
+   npm install
+   # Create a .env file with:
+   # MONGO_URI=your_mongodb_connection_string
+   # PORT=5000
+   npm run dev # or npx nodemon
+   ```
 
-## Running the Application
+3. **Frontend Setup**:
+   ```bash
+   cd ../frontend
+   npm install
+   npm run dev
+   ```
+   Open your browser at `http://localhost:5173`.
 
-1. Start the backend server:
-```bash
-cd backend
-npx nodemon  # Uses nodemon for development
-```
-
-2. Start the frontend development server:
-```bash
-cd frontend
-npm run dev  # Uses Vite for development
-```
-
-3. Open your browser and navigate to `http://localhost:5173` (Vite's default port)
-
-## Project Structure
-
-```
-Skill-Matcher/
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── App.jsx
-│   │   └── main.jsx
-│   ├── package.json
-│   ├── vite.config.js
-│   ├── tailwind.config.js
-│   └── eslint.config.js
-├── backend/
-│   ├── models/
-│   ├── routes/
-│   ├── controllers/
-│   ├── config/
-│   ├── server.js
-│   └── package.json
-└── README.md
-```
+---
 
 ## API Endpoints
 
-
-
 ### Employees
-- `GET /api/employees/all` - Get all employees
+- `GET /api/employees/all` - Fetch all employees
 - `POST /api/employees/add` - Add a new employee
-- `GET /api/employees/:id` - Get employee by ID
-- `PUT /api/employees/:id` - Update employee
-- `DELETE /api/employees/:id` - Delete employee
+- `DELETE /api/employees/:id` - Delete employee by ID
+- `PATCH /api/employees/:id/skills` - Update employee skills
 
 ### Projects
-- `GET /api/projects/all` - Get all projects
-- `POST /api/projects/add` - Add a new project
-- `GET /api/projects/:id` - Get project by ID
-- `PUT /api/projects/:id` - Update project
-- `DELETE /api/projects/:id` - Delete project
+- `GET /api/projects/all` - Fetch all projects
+- `POST /api/projects/add` - Create a new project
+- `DELETE /api/projects/:id` - Delete project by ID
+- `POST /api/projects/:id/notes` - Add note to project
+- `PATCH /api/projects/:id/notes/:noteId/toggle` - Toggle note status
 
-## Development
+### Matching & Groups
+- `POST /api/match/project` - Match employees for a project
+- `GET /api/groups` - Get created employee groups
+- `POST /api/groups` - Create a new employee group
+- `DELETE /api/groups/:id` - Delete group
 
-- Frontend uses Vite for fast development and building
-- Backend uses nodemon for automatic server restart
-- ESLint configuration for code quality
-- Tailwind CSS for styling
-- JWT for secure authentication
-
-## Contributing
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+---
 
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Acknowledgments
-
-- [React.js](https://reactjs.org/)
-- [Vite](https://vitejs.dev/)
-- [Express.js](https://expressjs.com/)
-- [MongoDB](https://www.mongodb.com/)
-- [Tailwind CSS](https://tailwindcss.com/)
